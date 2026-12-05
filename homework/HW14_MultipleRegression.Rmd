@@ -28,6 +28,12 @@ Before building our model, let's explore the data to understand the variables an
 
 ANSWER HERE
 
+It looks like Talbot and Carroll County had the best voter turnout, which was about 80%. Talbot County is about 77% white, while Carroll County is 87% white. Though they aren't the county with the most white voters, that goes to Garrett at about 95%, this makes me think these two variables are correlated (percentage of white voters with voter turnout).
+
+There are also a couple places, like Wicomico and Baltimore City, that have lower voter turnout relative to the rest of the group. Both these counties on the low end of turnout rank on the higher end of unemployment percentage.This could maybe represent a broader pattern in these countys. They might have higher unemployment rates in each county, which could correlate with the lower number voter turnout percentage.
+
+I'm not seeing the scatterplot with the results of this code, and I'm not sure if its just not included in this assignment of if I've messed something up. So, I can really speak on observations regarding that. 
+
 ```{r}
 # Summary statistics
 summary(md_turnout)
@@ -89,6 +95,12 @@ Examine the output of the model, checking the coefficients, residuals, and overa
 
 ANSWER HERE
 
+It looks like the p-value for percent unemployed, median age, and percent white all fall beneath the 0.05 threshold, which shows those tests or variables are significant. The minimum and maximum values also don't stray too far from 0, which means there isn't as big of a range in the data set. The R-Squared value of about 80% shows that percentage of the data is a result of the following variables, which is a pretty high makeup. All of these factors show the model is pretty useful, though some variables might not be relevant.
+
+It seems like the percentage unemployed variable plot follows closest to the line of best fit, and I would say the percentage white variable would be the next best plot after that. This shows that there is a stronger correlation between those two variables and our dependent variable of voter turnout. 
+
+
+
 ```{r}
 # Build initial model with all predictors
 initial_model <- lm(turnout ~ population + income + pct_bachelors_higher + 
@@ -103,17 +115,21 @@ Create three alternative models by adding or removing variables to see if we can
 
 ANSWER HERE
 
+I first tested the pct_unemployed, pct_white, and median_age variables. The R-Squared value for each, respectively, was 0.526, 0.457, and 0.211. This shows that unemployment percentage makes up aobut 53% of the turnout result, while the percentage of white voters makes up about 46% and the median ages makes up about 21% of the result. Based off these models, I can deduce that the median age test might not be the most useful for my analysis. 
+
+I also tested the other three variables just in case, but they each produced an R-Squared value of less than 0.2, so those models wouldn't be useful. 
+
 ```{r}
 # Model 2
-model2 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model2 <- lm(turnout ~ pct_unemployed, data = md_turnout)
 summary(model2)
 
 # Model 3
-model3 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model3 <- lm(turnout ~ pct_white, data = md_turnout)
 summary(model3)
 
 # Model 4
-model4 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model4 <- lm(turnout ~ median_age, data = md_turnout)
 summary(model4)
 
 # Compare models
@@ -142,3 +158,5 @@ ggplot(model_comparison, aes(x = reorder(Model, Adjusted_R_squared), y = Adjuste
 Without using the words "multiple regression model", describe how you could use this analysis to cover an election or voter participation story.
 
 ANSWER HERE
+
+This analysis can provide us with some insight into what factors and demographics influence a location's voter turnout the most. It can also give us insight into what demographics might be most prevelant or civically active in a location.
